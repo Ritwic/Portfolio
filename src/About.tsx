@@ -17,7 +17,7 @@ export function About() {
         <div>
           <h2>
             I’m Ritwik, a frontend engineer based in{' '}
-            <span className="place">Patna, India{punctuation}</span>
+            <span className="place">India{punctuation}</span>
           </h2>
           <p>
             I’ve spent seven years building interfaces for machine operators and enterprise teams. I
