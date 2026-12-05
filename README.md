@@ -37,7 +37,7 @@ The site uses three portrait asset types, with responsive variants for both visi
 | `portrait-source.webp`                                         | Transparent, tone-adjusted source for Canvas sampling |
 | `portrait.webp`, `portrait-medium.webp`, `portrait-small.webp` | Pre-rendered transparent halftone fallback            |
 
-For the supplied references, `python scripts/prepare-assets.py "<reference directory>" "<original résumé PDF>"` regenerates these assets with Pillow. The cutout outline and photo crop are specific to the supplied photograph. For a replacement, update the outline and crop for the new image, or supply an equivalent transparent WebP cutout. Update the image dimensions and CSS aspect ratio if the new framing changes.
+For the supplied references, `python scripts/prepare-assets.py "<reference directory>" "<original résumé PDF>"` regenerates these assets with Pillow. The cutout relies on the supplied photo’s light, neutral backdrop. For a replacement, adapt the silhouette detection and crop to the new photo, or supply an equivalent transparent WebP cutout. Update the image dimensions and CSS aspect ratio if the new framing changes.
 
 To tune the effect, adjust the dot spacing and luminance-to-radius conversion in `sampleDots` in `src/halftone.ts`, then mirror the change in the asset generator for the static variants. Adjust `interaction` in the Canvas module for pointer radius, displacement, spring stiffness and damping.
 

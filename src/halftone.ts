@@ -102,6 +102,10 @@ export function mountHalftone(wrapper: HTMLDivElement, canvas: HTMLCanvasElement
     }
     context.fillStyle = '#101010';
     context.fill();
+    // Keep displaced dots and dot edges inside the portrait's alpha silhouette.
+    context.globalCompositeOperation = 'destination-in';
+    context.drawImage(source, 0, 0, width, height);
+    context.globalCompositeOperation = 'source-over';
     if (unsettled) frame = requestAnimationFrame(draw);
   }
 
