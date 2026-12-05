@@ -1,0 +1,106 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'heading' 'portrait' 'intro';
+  padding-block: 1.85rem 2.5rem;
+}
+
+.heading {
+  grid-area: heading;
+  z-index: 1;
+}
+.eyebrow {
+  margin-bottom: clamp(0.9rem, 2.1vw, 2.25rem);
+  font: clamp(0.8125rem, 1.55vw, 1.46rem)/1.22 var(--mono);
+  text-transform: uppercase;
+}
+
+.heading h1 {
+  font-size: clamp(2.8rem, 17.2vw, 5.7rem);
+  line-height: 1.045;
+  letter-spacing: -0.026em;
+  white-space: nowrap;
+}
+
+.portrait {
+  grid-area: portrait;
+  position: relative;
+  aspect-ratio: 768 / 700;
+  width: min(100%, 30rem);
+  margin: 0.25rem auto -0.55rem;
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  &:has(canvas:not([hidden])) img {
+    opacity: 0;
+  }
+}
+
+.intro {
+  position: relative;
+  z-index: 1;
+  grid-area: intro;
+  font-size: clamp(1.025rem, 1.99vw, 1.95rem);
+  line-height: 1.24;
+
+  p {
+    max-width: 29ch;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(0.8rem, 2.8vw, 2.7rem);
+  margin-top: clamp(1rem, 3.65vw, 3.55rem);
+}
+
+@media (min-width: 700px) {
+  .hero {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'heading portrait' 'intro portrait';
+    padding-inline: clamp(0rem, 2.05vw, 2.25rem) 0;
+    align-items: start;
+    padding-top: clamp(1.7rem, min(4.5vw, 6.1vh), 5.5rem);
+    padding-bottom: clamp(1.75rem, 4.3vw, 5rem);
+  }
+  .heading {
+    align-self: end;
+    padding-top: clamp(1.1rem, 4.8vw, 4.7rem);
+  }
+  .heading h1 {
+    font-size: clamp(4.25rem, min(10.7vw, 18.2vh), 12.2rem);
+  }
+  .intro {
+    padding-top: clamp(1rem, 2.15vw, 2rem);
+  }
+  .portrait {
+    width: 117%;
+    align-self: center;
+    margin-top: clamp(-3.5rem, -3.5vw, -1rem);
+    margin-left: -8%;
+  }
+}
+
+@media (min-width: 700px) and (max-height: 850px) {
+  .hero {
+    padding-top: 1.25rem;
+  }
+  .heading {
+    padding-top: 2.2rem;
+  }
+  .portrait {
+    width: min(108%, 72vh);
+    justify-self: center;
+  }
+  .actions {
+    margin-top: 1.65rem;
+  }
+}

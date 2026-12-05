@@ -1,0 +1,11 @@
+node_modules
+.npm-cache
+dist
+.prerender
+package-lock.json
+screenshots
+reports
+playwright-report
+test-results
+.browser-cache
+.audit-runtime
